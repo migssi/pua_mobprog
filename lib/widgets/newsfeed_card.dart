@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import '../constants.dart';
 import 'custom_text.dart';
 
@@ -45,7 +44,6 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
   @override
   void didUpdateWidget(covariant NewsFeedCard oldWidget) {
     super.didUpdateWidget(oldWidget);
-
     if (oldWidget.numOfLikes != widget.numOfLikes && !_isLiked) {
       _likeCount = widget.numOfLikes;
     }
@@ -64,52 +62,34 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
       ..showSnackBar(SnackBar(content: Text(message)));
   }
 
-  // Detect whether the image is online or local.
-  bool _isNetworkImage(String path) {
-    return path.startsWith('http://') ||
-        path.startsWith('https://');
-  }
-
-  // Enhancement 2: Profile picture.
+  // Enhancement 2: Profile avatar
   Widget _buildAvatar() {
-  final path = widget.avatarUrl;
+  final avatarPath = widget.avatarUrl;
 
-  if (path == null || path.trim().isEmpty) {
-    return const CircleAvatar(
-      child: Icon(Icons.person),
+  if (avatarPath == null || avatarPath.trim().isEmpty) {
+    return CircleAvatar(
+      radius: 21.r,
+      child: const Icon(Icons.person),
     );
   }
 
-  final image = _isNetworkImage(path)
-      ? Image.network(
-          path,
-          width: 42.w,
-          height: 42.w,
-          fit: BoxFit.cover,
-          errorBuilder: (context, error, stackTrace) {
-            debugPrint('AVATAR LOAD ERROR: $error');
-            return const CircleAvatar(
-              child: Icon(Icons.person),
-            );
-          },
-        )
-      : Image.asset(
-          path,
-          width: 42.w,
-          height: 42.w,
-          fit: BoxFit.cover,
-          errorBuilder: (context, error, stackTrace) {
-            debugPrint('AVATAR LOAD ERROR: $error');
-            return const CircleAvatar(
-              child: Icon(Icons.person),
-            );
-          },
+  return ClipOval(
+    child: Image.asset(
+      avatarPath,
+      width: 42.w,
+      height: 42.w,
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stackTrace) {
+        return CircleAvatar(
+          radius: 21.r,
+          child: const Icon(Icons.person),
         );
-
-  return ClipOval(child: image);
+      },
+    ),
+  );
 }
 
-  // Enhancement 1: Image placeholder.
+  // Enhancement 1: Image placeholder
   Widget _buildImagePlaceholder() {
     return Container(
       width: double.infinity,
@@ -124,34 +104,20 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
     );
   }
 
-  // Display either a local or online post picture.
   Widget _buildPostImage() {
-  final path = widget.imageUrl;
+  final imagePath = widget.imageUrl;
 
-  if (path == null || path.trim().isEmpty) {
+  if (imagePath == null || imagePath.trim().isEmpty) {
     return _buildImagePlaceholder();
   }
 
-  if (_isNetworkImage(path)) {
-    return Image.network(
-      path,
-      width: double.infinity,
-      height: 220.h,
-      fit: BoxFit.cover,
-      errorBuilder: (context, error, stackTrace) {
-        debugPrint('POST IMAGE ERROR: $error');
-        return _buildImagePlaceholder();
-      },
-    );
-  }
-
   return Image.asset(
-    path,
+    imagePath,
     width: double.infinity,
     height: 220.h,
     fit: BoxFit.cover,
     errorBuilder: (context, error, stackTrace) {
-      debugPrint('POST IMAGE ERROR: $error');
+      debugPrint('IMAGE ERROR: $error');
       return _buildImagePlaceholder();
     },
   );
@@ -288,7 +254,7 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
               color: FB_DIVIDER,
             ),
 
-            // Like, Comment, and Share buttons.
+            // Enhancement 3: Widget-based buttons.
             Row(
               children: [
                 Expanded(
