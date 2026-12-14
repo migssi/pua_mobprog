@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 class NewsFeedScreen extends StatelessWidget {
   const NewsFeedScreen({super.key});
@@ -13,7 +13,7 @@ class NewsFeedScreen extends StatelessWidget {
       ),
 
       children: const [
-        NewsFeedCard(
+        PostCard(
           userName: 'Wally Bayola',
           postContent: 'Abangan nyo ko sa Eat Bulaga!',
           numOfLikes: 100,
@@ -25,7 +25,7 @@ class NewsFeedScreen extends StatelessWidget {
           avatarUrl: 'assets/images/wally.jpg',
         ),
 
-        NewsFeedCard(
+        PostCard(
           userName: 'Diwata',
           postContent: 'Ang sarap talaga ng hotdog ni Aljur!',
           numOfLikes: 200,
@@ -37,7 +37,7 @@ class NewsFeedScreen extends StatelessWidget {
           avatarUrl: 'assets/images/diwata.jpeg',
         ),
 
-        NewsFeedCard(
+        PostCard(
           userName: 'Tony Fowler',
           postContent: 'AHH DADDY',
           numOfLikes: 130,
@@ -49,7 +49,7 @@ class NewsFeedScreen extends StatelessWidget {
           avatarUrl: 'https://cdn-images.dzcdn.net/images/cover/b760b866e6d21d8d9dfa6a764c647cdc/0x1900-000000-80-0-0.jpg',
         ),
 
-        NewsFeedCard(
+        PostCard(
           userName: 'Vice Ganda',
           postContent: 'kain guys',
           numOfLikes: 150,
@@ -61,7 +61,7 @@ class NewsFeedScreen extends StatelessWidget {
           avatarUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjOgUhIzm18SyUOLvlueEVAorobxoKbZOv6zJ4neUv_NNE0g_g_xSN8lk&s=10',
         ),
 
-        NewsFeedCard(
+        PostCard(
           userName: 'Golem',
           postContent: 'with tropa kong baliw',
           numOfLikes: 75,
@@ -73,7 +73,7 @@ class NewsFeedScreen extends StatelessWidget {
           avatarUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsT91GU15d-SS_orkzS0oiYanTpJeSEHozSZUy8_NJxg&s=10',
         ),
 
-        NewsFeedCard(
+        PostCard(
           userName: 'Wally Bayola',
           postContent: 'Kalimutan niyo na yun tagal tagal na eh',
           numOfLikes: 120,
@@ -85,7 +85,7 @@ class NewsFeedScreen extends StatelessWidget {
           avatarUrl: 'assets/images/wally.jpg',
         ),
 
-        NewsFeedCard(
+        PostCard(
           userName: 'Diwata',
           postContent: 'pares na kasing sarap ko',
           numOfLikes: 180,
@@ -97,7 +97,7 @@ class NewsFeedScreen extends StatelessWidget {
           avatarUrl: 'assets/images/diwata.jpeg',
         ),
 
-        NewsFeedCard(
+        PostCard(
           userName: 'Lebron James',
           postContent: 'you are my sunshine my little sunshine',
           numOfLikes: 95,
@@ -109,7 +109,7 @@ class NewsFeedScreen extends StatelessWidget {
           avatarUrl: 'https://i1.sndcdn.com/artworks-9R6zUytOmPor6P2n-8tUdCw-t1080x1080.jpg',
         ),
 
-        NewsFeedCard(
+        PostCard(
           userName: 'Coco Martin',
           postContent: 'eh dumila',
           numOfLikes: 210,
@@ -121,7 +121,7 @@ class NewsFeedScreen extends StatelessWidget {
           avatarUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdUahnjVKCFOskX4rtkjZak6PIb01xVst9zyOpd7AiUQ&s=10',
         ),
 
-        NewsFeedCard(
+        PostCard(
           userName: 'Batang nag sabi ng "Lebron James"',
           postContent: 'Lebron James',
           numOfLikes: 65,

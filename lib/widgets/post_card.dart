@@ -4,8 +4,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_text.dart';
 
-class NewsFeedCard extends StatefulWidget {
-  const NewsFeedCard({
+
+class PostCard extends StatefulWidget {
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -29,10 +30,10 @@ class NewsFeedCard extends StatefulWidget {
   final int numOfShares;
 
   @override
-  State<NewsFeedCard> createState() => _NewsFeedCardState();
+  State<PostCard> createState() => _PostCardState();
 }
 
-class _NewsFeedCardState extends State<NewsFeedCard> {
+class _PostCardState extends State<PostCard> {
   late int _likeCount;
   bool _isLiked = false;
 
@@ -43,7 +44,7 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
   }
 
   @override
-  void didUpdateWidget(covariant NewsFeedCard oldWidget) {
+  void didUpdateWidget(covariant PostCard oldWidget) {
     super.didUpdateWidget(oldWidget);
 
     if (oldWidget.numOfLikes != widget.numOfLikes && !_isLiked) {

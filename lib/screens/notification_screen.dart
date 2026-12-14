@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants.dart';
-import '../widgets/notification.dart' as notif;
+import '../widgets/custom_info.dart' as notif;
 
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
@@ -47,7 +47,7 @@ class NotificationScreen extends StatelessWidget {
         itemCount: 20,
 
         itemBuilder: (context, index) {
-          return notif.Notification(
+          return notif.CustomInfo(
             name: names[index % names.length],
             post: posts[index % posts.length],
             description: times[index % times.length],

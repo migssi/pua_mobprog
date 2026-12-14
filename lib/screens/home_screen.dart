@@ -5,6 +5,7 @@ import '../constants.dart';
 import '../widgets/custom_text.dart';
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart' as notif_screen;
+import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -21,7 +22,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final List<String> _titles = [
     'Parang fb.com',
     'Notifications',
-    'Profile',
+    'Miguel Pua',
   ];
 
   @override
@@ -61,9 +62,9 @@ class _HomeScreenState extends State<HomeScreen> {
         },
 
         children: [
-          NewsFeedScreen(),
-          notif_screen.NotificationScreen(),
-          ProfileScreen(),
+          const NewsFeedScreen(),
+          const notif_screen.NotificationScreen(),
+          const ProfileScreen(),
         ],
       ),
 
@@ -109,48 +110,3 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
-// Profile Tab
-class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          CircleAvatar(
-            radius: 45.r,
-            backgroundColor: FB_LIGHT_PRIMARY,
-            child: Icon(
-              Icons.person,
-              size: 50.sp,
-              color: FB_PRIMARY,
-            ),
-          ),
-
-          SizedBox(height: 12.h),
-
-          Text(
-            'Your Profile',
-            style: TextStyle(
-              fontSize: 20.sp,
-              fontWeight: FontWeight.bold,
-              color: FB_TEXT_COLOR,
-            ),
-          ),
-
-          SizedBox(height: 5.h),
-
-          Text(
-            '',
-            style: TextStyle(
-              fontSize: 14.sp,
-              color: FB_MUTED_TEXT,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
