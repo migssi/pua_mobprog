@@ -2,10 +2,8 @@
 
 A new Flutter project.
 
-I managed the 10 posts by using individual NewsFeedCard widgets inside a ListView. Each post has it's own image, profile picture, etc.
+In this activity, I integrated different Flutter widgets to improve the design and functionality of my application. I added a Profile Screen and connected it to the bottom navigation. I also created a reusable CustomButton, reused the PostCard widget for profile posts, and used CustomInfo for displaying notifications. For the Photos tab, I used GridView to display images in a grid layout.
 
-For the 20 notifications, i used ListView.seperated and created a reusable notification widget.
+One of the challenges I encountered was displaying both asset and network images. I addressed this by using different image methods and adding fallback widgets when an image could not be loaded. I also encountered some errors with class names and imports, which I fixed by checking the file names and making sure the correct classes were being called.
 
-I also added dynamic AppBar title, a Profile screen and three bottom navigation buttons for Home, Notification, and Profile.
-
-One challenge i encounted was displaying images and profile pictures. I fixed this by adding imageURL and avatarURL parameter to the notification widget, supporting both locan and online images.
+Overall, this activity helped me understand how to reuse widgets, organize Flutter code, and integrate different screens to make an application more functional and user-friendly.
